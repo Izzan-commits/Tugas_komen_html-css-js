@@ -1,0 +1,124 @@
+<!DOCTYPE html> <!-- untuk memberitahu bahwa ini adalah file HTML-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Sederhana</title> <!-- ini adalah Judul website -->
+    <style> /* style digunakan untuk styling halaman web karena CSS berada di dalam satu file (inline)*/
+
+    body { /* styling untuk elemen body*/
+      font-family: Arial, sans-serif; /* jenis font untuk seluruh halaman */
+      margin: 0; /* ngilanagin margin default */
+      background: #f4f4f4; /* ngebuat background berwarna putih */
+    }
+
+    header { /* styling untuk elemen header */
+      background: #333; /*bikin latar belakang jadi warna abu abu  */
+      color: white; /*ngebuat teks jadi warna putih */
+      padding: 15px;
+      text-align: center; /* buat teks jadi ada di tengah */
+    }
+
+    nav { /*styling untuk elemen nav atas */
+      background: #555; 
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a { /* styling untuk link di dalam nav (Home, CSS , dan Js) */
+      color: white; 
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    nav a:hover { 
+      text-decoration: underline; /* bikin ada efek garis bawah saat kursor diarahkan ke salah satu link nav */
+    }
+
+
+    main { 
+      padding: 20px; /* ngebuat jarak antara isinnya dengan tepi halaman */
+    }
+
+    section { 
+      margin-bottom: 20px; 
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed; /*bikin footer tetep ada di bawah halaman walau discroll */
+      bottom: 0;
+      width: 100%;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #28a745;
+      color: white;
+      border: none; /* ngilangin border default */
+      border-radius: 5px; /* bikin sudut tombol jadi agak melengkung */
+      cursor: pointer; /* bikin cursor berubah jadi tangan saat hover di tombol */
+    }
+
+    </style>
+</head>
+<body> <!-- ini isi halaman web -->
+    <header> <!-- ini bagian header -->
+        <h1> Website Satu File</h1>
+        <p> HTML + CSS + JavaScript </p>
+    </header>
+
+    <nav> <!-- ini bagian navigasi-->
+        <a href="#home">Home</a> <!-- link ke halaman home -->
+        <a href="#about">About</a> <!-- link ke halaman about -->
+        <a href="#contact">Contact</a> <!-- link ke halaman contact -->
+    </nav>
+
+    <main> <!-- ini bagian utama isi halaman -->
+        <section id="home"> <!-- id disini untuk memanggil section home saat di css-->
+            <h2>Home</h2>
+            <p> Ini adalah halaman utama website sederhana</p>
+            <button onclick="tampilkanPesan()">Klik Saya</button> <!-- tombol untuk menammpilkan pesan -->
+        </section>
+
+        <section id="about"> <!-- id dipakai sebagai nama/penanda section about supaya bisa dipanggil lewat link, CSS, atau JavaScript -->
+            <h2>About</h2>
+            <p>Website ini dibuat dalam satu file menggunakan HTML, CSS, JavaScript</p>
+        </section>
+
+        <section id="contact"> <!-- id dipakai sebagai nama/penanda section contact supaya bisa dipanggil lewat link, CSS, atau JavaScript -->
+            <h2>Contact</h2>
+            <form onsubmit="kirimForm(event)"> <!-- form untuk mengirim pesan-->
+                <label> nama:</label> <!-- label untuk menampilkan teks "nama:"-->
+                <input type="text" id="nama" required> <br><br> <!-- input untuk memasukkan nama, required berati harus diisi dan br digunakan untuk untuk membuat baris baru-->
+                <label> Email:</label>
+                <input type="email" id="email" required> <br><br>
+                <button type="submit">Kirim</button> <!-- tombol buat ngirim form-->
+            </form>
+        </section>
+    </main>
+
+    <footer> <!-- ini bagian footer yang berisi copyright-->
+        <p>&copy; 2026 Website Sederhana</p>
+    </footer>
+
+    <script> // ini bagian JavaScript untuk menambah interaksi pada halaman web, script dipakai karena JavaScript berada di dalam satu file (inline)
+    function tampilkanPesan() { // fungsi untuk menampilkan pesan saat tombol "klik saya" di klik
+        alert("Halo! Ini JavaScript dalam satu file."); // alert digunakan untuk menampilkan pesan dalam bentuk pop-up di browser
+    }
+
+    function kirimForm(event) { // fungsi untuk menangani pengiriman form, event digunakan untuk mencegah aksi default dari form yaitu realod halaman
+        event.preventDefault(); // mmencegah halaman realod saat form dikirim
+        const nama = document.getElementById("nama").value; // mmengambil nilai dari input nama
+        alert("Terima kasih, " + nama + "! Pesan Anda terkirim."); // menampilkan pesan ketika form berhasil dikirim, akan menampilkan nama yang diinputkan dalam pesan pop-up
+    }
+    </script>
+</body>
+</html> <!-- ini adalah penutup dari halaman-->
